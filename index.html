@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daffa | AI-Powered Web Developer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'space': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark': {
+                            900: '#050505',
+                            800: '#0a0a0a',
+                            700: '#111111',
+                            600: '#1a1a1a',
+                            500: '#2a2a2a',
+                        },
+                        'electric': {
+                            400: '#3b82f6',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                        },
+                        'whatsapp': '#25D366',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+        }
+        
+        .electric-text {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+        }
+        
+        .electric-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .electric-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .electric-btn:hover::before {
+            left: 100%;
+        }
+        
+        .electric-btn:hover {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+        
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #3b82f6;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Gradient glow */
+        .glow {
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body class="font-inter bg-dark-900 text-white">
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-900/80 backdrop-blur-md border-b border-dark-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-electric-400 to-electric-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-lg"></i>
+                    </div>
+                    <span class="font-space font-bold text-xl">Daffa</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#projects" class="text-gray-300 hover:text-electric-400 transition-colors font-medium">Projects</a>
+                    <a href="#skills" class="text-gray-300 hover:text-electric-400 transition-colors font-medium">Skills</a>
+                    <a href="#contact" class="text-gray-300 hover:text-electric-400 transition-colors font-medium">Contact</a>
+                </div>
+                
+                <!-- Hire Me Button -->
+                <div class="flex items-center space-x-4">
+                    <a href="#contact" class="electric-btn px-5 py-2 rounded-full font-semibold text-sm transition-all duration-300">
+                        Hire Me
+                    </a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-t border-dark-600">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#projects" class="block text-gray-300 hover:text-electric-400 transition-colors font-medium py-2">Projects</a>
+                <a href="#skills" class="block text-gray-300 hover:text-electric-400 transition-colors font-medium py-2">Skills</a>
+                <a href="#contact" class="block text-gray-300 hover:text-electric-400 transition-colors font-medium py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-16 relative overflow-hidden">
+        <!-- Background Glow -->
+        <div class="absolute inset-0 glow"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <!-- Subtitle -->
+                <div class="inline-block px-4 py-2 glass-card rounded-full text-electric-400 text-sm font-medium mb-6">
+                    <i class="fas fa-microchip mr-2"></i> AI-Powered Web Developer
+                </div>
+                
+                <!-- Main Headline -->
+                <h1 class="font-space font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+                    Building the Future with <span class="electric-text">Code & AI</span>
+                </h1>
+                
+                <!-- About Me -->
+                <p class="text-gray-400 text-lg sm:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+                    I'm Daffa, a passionate web developer specializing in creating stunning, 
+                    AI-enhanced digital experiences. I transform ideas into elegant, 
+                    high-performance websites using cutting-edge technologies.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="electric-btn px-8 py-3 rounded-full font-semibold transition-all duration-300 text-center">
+                        <i class="fas fa-code mr-2"></i> View Projects
+                    </a>
+                    <a href="#contact" class="glass-card hover:bg-white/10 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 text-center border border-electric-400/30">
+                        <i class="fas fa-envelope mr-2"></i> Get In Touch
+                    </a>
+                </div>
+                
+                <!-- Social Proof -->
+                <div class="flex flex-wrap justify-center gap-6 mt-12">
+                    <div class="flex items-center space-x-2 text-gray-400">
+                        <i class="fas fa-code-branch text-electric-400"></i>
+                        <span class="text-sm">50+ Projects</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-400">
+                        <i class="fas fa-calendar-check text-electric-400"></i>
+                        <span class="text-sm">2+ Years Experience</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-400">
+                        <i class="fas fa-users text-electric-400"></i>
+                        <span class="text-sm">30+ Happy Clients</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-8 h-12 border-2 border-electric-400/30 rounded-full flex justify-center pt-2">
+                <div class="w-1.5 h-3 bg-electric-400 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-electric-400 text-sm font-semibold tracking-widest uppercase">My Expertise</span>
+                <h2 class="font-space font-bold text-3xl sm:text-4xl mt-4 mb-4">
+                    Tech <span class="electric-text">Stack</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                    Modern technologies I use to build amazing digital experiences.
+                </p>
+            </div>
+            
+            <!-- Skills Grid - Badges/Cards -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <!-- HTML -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fab fa-html5 text-2xl text-orange-500"></i>
+                    <span class="font-space font-semibold">HTML</span>
+                </div>
+                
+                <!-- CSS -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fab fa-css3-alt text-2xl text-blue-500"></i>
+                    <span class="font-space font-semibold">CSS</span>
+                </div>
+                
+                <!-- JavaScript -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fab fa-js text-2xl text-yellow-400"></i>
+                    <span class="font-space font-semibold">JavaScript</span>
+                </div>
+                
+                <!-- Tailwind -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fab fa-tailwindcss text-2xl text-cyan-400"></i>
+                    <span class="font-space font-semibold">Tailwind</span>
+                </div>
+                
+                <!-- Blackbox AI -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fas fa-robot text-2xl text-electric-400"></i>
+                    <span class="font-space font-semibold">Blackbox AI</span>
+                </div>
+                
+                <!-- React -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fab fa-react text-2xl text-cyan-400"></i>
+                    <span class="font-space font-semibold">React</span>
+                </div>
+                
+                <!-- Node.js -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fab fa-node-js text-2xl text-green-500"></i>
+                    <span class="font-space font-semibold">Node.js</span>
+                </div>
+                
+                <!-- Git -->
+                <div class="glass-card px-6 py-4 rounded-2xl hover-lift flex items-center space-x-3">
+                    <i class="fab fa-git-alt text-2xl text-orange-500"></i>
+                    <span class="font-space font-semibold">Git</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-electric-400 text-sm font-semibold tracking-widest uppercase">My Work</span>
+                <h2 class="font-space font-bold text-3xl sm:text-4xl mt-4 mb-4">
+                    Featured <span class="electric-text">Projects</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                    A collection of my recent web development challenges.
+                </p>
+            </div>
+            
+            <!-- Projects Grid - 2 Columns -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Project 1: Mechanical Keyboard -->
+                <div class="glass-card rounded-2xl overflow-hidden hover-lift">
+                    <div class="h-48 bg-gradient-to-br from-dark-700 to-dark-600 flex items-center justify-center">
+                        <i class="fas fa-keyboard text-6xl text-gray-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-space font-bold text-xl mb-2">KeyMaster Pro</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Premium mechanical keyboard e-commerce landing page with modern dark UI.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-dark-600 rounded-full text-gray-300">HTML</span>
+                            <span class="text-xs px-2 py-1 bg-dark-600 rounded-full text-gray-300">Tailwind</span>
+                            <span class="text-xs px-2 py-1 bg-dark-600 rounded-full text-gray-300">JS</span>
+                        </div>
+                        <a href="https://keyboardmechanical.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-electric-400 hover:text-electric-300 font-medium text-sm">
+                            <i class="fas fa-external-link-alt mr-2"></i> View Demo
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Barber Shop -->
+                <div class="glass-card rounded-2xl overflow-hidden hover-lift">
+                    <div class="h-48 bg-gradient-to-br from-dark-700 to-dark-600 flex items-center justify-center">
+                        <i class="fas fa-cut text-6xl text-gray-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-space font-bold text-xl mb-2">The Gentleman's Cut</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Premium barbershop website with vintage luxury design and gold accents.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-dark-600 rounded-full text-gray-300">HTML</span>
+                            <span class="text-xs px-2 py-1 bg-dark-600 rounded-full text-gray-300">Tailwind</span>
+                            <span class="text-xs px-2 py-1 bg-dark-600 rounded-full text-gray-300">Responsive</span>
+                        </div>
+                        <a href="https://gentlemen-cut-barber.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-electric-400 hover:text-electric-300 font-medium text-sm">
+                            <i class="fas fa-external-link-alt mr-2"></i> View Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-dark-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <span class="text-electric-400 text-sm font-semibold tracking-widest uppercase">Let's Connect</span>
+                <h2 class="font-space font-bold text-3xl sm:text-4xl mt-4 mb-4">
+                    Get In <span class="electric-text">Touch</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                    Have a project in mind? Let's create something amazing together.
+                </p>
+            </div>
+            
+            <!-- Social Media Icons -->
+            <div class="flex justify-center space-x-4 mb-10">
+                <!-- GitHub -->
+                <a href="#" class="w-14 h-14 glass-card rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:border-electric-400/50 transition-all hover-lift">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="#" class="w-14 h-14 glass-card rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:border-electric-400/50 transition-all hover-lift">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                
+                <!-- LinkedIn -->
+                <a href="#" class="w-14 h-14 glass-card rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:border-electric-400/50 transition-all hover-lift">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6285604870214?text=Hi%20Daffa!%20I'm%20interested%20in%20working%20with%20you" 
+                   class="w-14 h-14 bg-whatsapp hover:bg-green-500 rounded-full flex items-center justify-center text-white transition-all hover-lift">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="text-center">
+                <p class="text-gray-400 mb-4">Prefer a direct message?</p>
+                <a href="https://wa.me/6285604870214?text=Hi%20Daffa!%20I'm%20interested%20in%20working%20with%20you" 
+                   class="inline-flex items-center bg-whatsapp hover:bg-green-500 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-green-500/25 hover-lift">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    Contact via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-dark-600 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Brand -->
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-electric-400 to-electric-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div>
+                    <span class="font-space font-bold">Daffa</span>
+                </div>
+                
+                <!-- Copyright -->
+                <p class="text-gray-500 text-sm">
+                    © 2024 Daffa. All rights reserved.
+                </p>
+                
+                <!-- Social Links -->
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-electric-400 transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-electric-400 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-electric-400 transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+            class="fixed bottom-8 right-8 w-12 h-12 bg-electric-400 hover:bg-electric-500 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-electric-400/25 transition-all duration-300 opacity-0 pointer-events-none z-50" 
+            id="scroll-top-btn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // Scroll to top button visibility
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 300) {
+                btn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                btn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
